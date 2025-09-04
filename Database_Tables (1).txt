@@ -1,11 +1,13 @@
--- Create Database
 CREATE DATABASE FarmingDB;
 GO
 
 USE FarmingDB;
 GO
 
--- Farmers Table
+
+✅ 1. TBLFarmers Table
+
+-- 1. Farmers Table
 CREATE TABLE TBLFarmers (
     FarmerID INT IDENTITY(1,1) PRIMARY KEY,
     Name NVARCHAR(100) NOT NULL,
@@ -15,7 +17,18 @@ CREATE TABLE TBLFarmers (
     CreatedAt DATETIME DEFAULT GETDATE()
 );
 
--- Crops Table
+-- Insert data into TBLFarmers
+INSERT INTO TBLFarmers (Name, Address, Phone, Email)
+VALUES
+('Ali Raza', 'Village 101, Lahore', '03001234567', 'ali.raza@farmmail.com'),
+('Sana Khan', 'Chak 22, Multan', '03019876543', 'sana.khan@farmmail.com');
+
+
+
+
+✅ 2. TBLCrops Table
+
+-- 2. Crops Table
 CREATE TABLE TBLCrops (
     CropID INT IDENTITY(1,1) PRIMARY KEY,
     Name NVARCHAR(100) NOT NULL,
@@ -27,7 +40,16 @@ CREATE TABLE TBLCrops (
     FOREIGN KEY (FarmerID) REFERENCES TBLFarmers(FarmerID) ON DELETE SET NULL
 );
 
--- Livestock Table
+-- Insert data into TBLCrops
+INSERT INTO TBLCrops (Name, Season, Price, Stock, FarmerID)
+VALUES
+('Wheat', 'Rabi', 2500.00, 100, 1),
+('Cotton', 'Kharif', 4000.00, 50, 2);
+
+
+✅ 3. TBLLivestock Table
+
+-- 3. Livestock Table
 CREATE TABLE TBLLivestock (
     LivestockID INT IDENTITY(1,1) PRIMARY KEY,
     Type NVARCHAR(100) NOT NULL,
@@ -40,7 +62,16 @@ CREATE TABLE TBLLivestock (
     FOREIGN KEY (FarmerID) REFERENCES TBLFarmers(FarmerID) ON DELETE SET NULL
 );
 
--- Equipment Table
+-- Insert data into TBLLivestock
+INSERT INTO TBLLivestock (Type, Breed, Age, Price, Stock, FarmerID)
+VALUES
+('Cow', 'Sahiwal', 4, 120000.00, 5, 1),
+('Goat', 'Beetal', 2, 25000.00, 10, 2);
+
+
+✅ 4. TBLEquipment Table
+
+-- 4. Equipment Table
 CREATE TABLE TBLEquipment (
     EquipmentID INT IDENTITY(1,1) PRIMARY KEY,
     Name NVARCHAR(100) NOT NULL,
@@ -53,7 +84,16 @@ CREATE TABLE TBLEquipment (
     FOREIGN KEY (FarmerID) REFERENCES TBLFarmers(FarmerID) ON DELETE SET NULL
 );
 
--- Transactions Table
+-- Insert data into TBLEquipment
+INSERT INTO TBLEquipment (Name, Description, PurchaseDate, Price, Stock, FarmerID)
+VALUES
+('Tractor', 'Heavy duty tractor for plowing', '2023-05-01', 1500000.00, 2, 1),
+('Sprayer', 'Automatic pesticide sprayer', '2024-03-10', 50000.00, 5, 2);
+
+
+✅ 5. TBLTransactions Table
+
+-- 5. Transactions Table
 CREATE TABLE TBLTransactions (
     TransactionID INT IDENTITY(1,1) PRIMARY KEY,
     FarmerID INT,
@@ -69,7 +109,16 @@ CREATE TABLE TBLTransactions (
     FOREIGN KEY (EquipmentID) REFERENCES TBLEquipment(EquipmentID) ON DELETE SET NULL
 );
 
--- Users Table (For Website Management)
+-- Insert data into TBLTransactions
+INSERT INTO TBLTransactions (FarmerID, CropID, LivestockID, EquipmentID, Amount, PaymentMethod)
+VALUES
+(1, 1, NULL, 1, 1525000.00, 'Bank Transfer'),
+(2, 2, 2, NULL, 6500.00, 'Cash');
+
+
+✅ 6. TBLUsers Table
+
+-- 6. Users Table
 CREATE TABLE TBLUsers (
     UserID INT IDENTITY(1,1) PRIMARY KEY,
     Username NVARCHAR(50) NOT NULL UNIQUE,
@@ -79,7 +128,17 @@ CREATE TABLE TBLUsers (
     CreatedAt DATETIME DEFAULT GETDATE()
 );
 
--- Orders Table (For Website Transactions)
+-- Insert data into TBLUsers
+INSERT INTO TBLUsers (Username, PasswordHash, Email, Role)
+VALUES
+('admin1', 'hashedpassword1', 'admin1@farm.com', 'Admin'),
+('farmer1', 'hashedpassword2', 'farmer1@farm.com', 'Farmer'),
+('customer1', 'hashedpassword3', 'customer1@farm.com', 'Customer');
+
+
+✅ 7. TBLOrders Table
+
+-- 7. Orders Table
 CREATE TABLE TBLOrders (
     OrderID INT IDENTITY(1,1) PRIMARY KEY,
     UserID INT,
@@ -91,7 +150,16 @@ CREATE TABLE TBLOrders (
     FOREIGN KEY (TransactionID) REFERENCES TBLTransactions(TransactionID) ON DELETE SET NULL
 );
 
--- Reviews Table (For Product and Service Reviews)
+-- Insert data into TBLOrders
+INSERT INTO TBLOrders (UserID, TransactionID, TotalAmount, Status)
+VALUES
+(3, 1, 1525000.00, 'Completed'),
+(3, 2, 6500.00, 'Pending');
+
+
+✅ 8. TBLReviews Table
+
+-- 8. Reviews Table
 CREATE TABLE TBLReviews (
     ReviewID INT IDENTITY(1,1) PRIMARY KEY,
     UserID INT,
@@ -103,7 +171,17 @@ CREATE TABLE TBLReviews (
     FOREIGN KEY (FarmerID) REFERENCES TBLFarmers(FarmerID) ON DELETE SET NULL
 );
 
--- Website Content Table (For Managing Website Content)
+-- Insert data into TBLReviews
+INSERT INTO TBLReviews (UserID, FarmerID, Rating, Comment)
+VALUES
+(3, 1, 5, 'High quality wheat and fast delivery.'),
+(3, 2, 4, 'Good livestock but delivery was delayed.');
+
+
+
+✅ 9. TBLWebsiteContent Table
+
+-- 9. Website Content Table
 CREATE TABLE TBLWebsiteContent (
     ContentID INT IDENTITY(1,1) PRIMARY KEY,
     Title NVARCHAR(255) NOT NULL,
@@ -111,7 +189,17 @@ CREATE TABLE TBLWebsiteContent (
     CreatedAt DATETIME DEFAULT GETDATE()
 );
 
--- Payments Table
+-- Insert data into TBLWebsiteContent
+INSERT INTO TBLWebsiteContent (Title, Content)
+VALUES
+('Welcome to Farming Portal', 'We connect farmers and customers directly.'),
+('How to Order', 'Browse products, add to cart, and complete payment online.');
+
+
+✅ 10. TBLPayments Table
+
+
+
 CREATE TABLE TBLPayments (
     PaymentID INT IDENTITY(1,1) PRIMARY KEY,
     UserID INT,
@@ -119,6 +207,15 @@ CREATE TABLE TBLPayments (
     Amount DECIMAL(10,2) NOT NULL,
     PaymentDate DATETIME DEFAULT GETDATE(),
     PaymentStatus NVARCHAR(50) CHECK (PaymentStatus IN ('Pending', 'Completed', 'Failed')),
-    FOREIGN KEY (UserID) REFERENCES TBLUsers(UserID) ON DELETE CASCADE,
-    FOREIGN KEY (OrderID) REFERENCES TBLOrders(OrderID) ON DELETE CASCADE
+
+    FOREIGN KEY (UserID) REFERENCES TBLUsers(UserID),
+    FOREIGN KEY (OrderID) REFERENCES TBLOrders(OrderID)
 );
+
+INSERT INTO TBLPayments (UserID, OrderID, Amount, PaymentStatus)
+VALUES
+(3, 1, 1525000.00, 'Completed'),
+(3, 2, 6500.00, 'Pending');
+
+
+
